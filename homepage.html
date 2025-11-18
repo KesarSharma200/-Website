@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shubham Enterprises - Invoice Generator</title>
+
+  <style>
+    :root {
+      --bg1: #0f172a;
+      --bg2: #1e293b;
+      --accent: #38bdf8;
+      --text: #e2e8f0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    /* ===== Header Navigation ===== */
+    header {
+      position: absolute;
+      top: 15px;
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 15px 50px;
+      box-sizing: border-box;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    header a {
+      text-decoration: none;
+      color: #0f172a;
+      background: var(--accent);
+      padding: 10px 25px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-left: 15px;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    header a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.7);
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-align: center;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+      animation: glow 3s infinite alternate;
+      margin-top: 60px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #94a3b8;
+      text-align: center;
+      max-width: 600px;
+      margin-top: 10px;
+      animation: fadeInUp 2s ease-in-out;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .buttons a {
+      text-decoration: none;
+      color: #0f172a;
+      background: var(--accent);
+      padding: 12px 35px;
+      border-radius: 12px;
+      font-weight: 600;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .buttons a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.7);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 20px;
+      color: #64748b;
+      font-size: 0.9rem;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    /* Floating Circle Background Animation */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.15);
+      animation: float 10s infinite ease-in-out;
+      z-index: -1;
+    }
+
+    .circle:nth-child(1) { width: 120px; height: 120px; top: 15%; left: 10%; animation-delay: 0s; }
+    .circle:nth-child(2) { width: 150px; height: 150px; bottom: 20%; right: 15%; animation-delay: 2s; }
+    .circle:nth-child(3) { width: 100px; height: 100px; top: 25%; right: 25%; animation-delay: 4s; }
+    .circle:nth-child(4) { width: 80px; height: 80px; bottom: 15%; left: 30%; animation-delay: 6s; }
+
+    /* Animations */
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #38bdf8; }
+      to { text-shadow: 0 0 25px #818cf8; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+      50% { transform: translateY(-30px) scale(1.1); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating animated background circles -->
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+
+  <!-- Header with About and Contact -->
+  <header>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </header>
+
+  <!-- Center Content -->
+  <h1>Shubham Enterprises</h1>
+  <p>Generate professional invoices instantly — fast, simple, and elegant invoice creation for your business.</p>
+
+  <div class="buttons">
+    <a href="invoice.html">Create Invoice</a>
+  </div>
+
+  <footer>
+    © 2025 Shubham Enterprises | Designed by Kesar Sharma
+  </footer>
+
+  <script>
+    // Optional entry fade effect
+    document.body.style.opacity = 0;
+    window.onload = () => {
+      document.body.style.transition = "opacity 1.5s";
+      document.body.style.opacity = 1;
+    };
+  </script>
+</body>
+</html>

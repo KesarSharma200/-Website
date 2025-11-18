@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shubham Enterprises - Invoice Generator</title>
+
+  <!-- jsPDF for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- MAIN INVOICE CARD -->
+    <div class="card" id="invoiceCard">
+      <div class="top">
+        <div class="logo">SE</div>
+        <div class="company">
+          <h1>SHUBHAM ENTERPRISES</h1>
+          <p class="muted">Manufacturers of Plastic &amp; Rubber Bike Parts</p>
+          <p class="muted small">GSTIN: <strong>27BZBPS2662BIZI</strong></p>
+          <p class="muted small">Contacts: 9420727645 / 9923508878 / 9850908951</p>
+        </div>
+        <div class="right-meta">
+          <div class="tag">TAX INVOICE</div>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="box">
+          <label>Invoice No</label>
+          <input id="invoiceNoField" placeholder="INV-001" />
+        </div>
+        <div class="box">
+          <label>Invoice Date</label>
+          <input type="date" id="invoiceDate" />
+        </div>
+        <div class="box">
+          <label>Transport Mode</label>
+          <input id="transportModeInput" placeholder="By Road / By Courier" />
+        </div>
+        <div class="box">
+          <label>Vehicle No.</label>
+          <input id="vehicleNo" placeholder="MH-14 XX-1234" />
+        </div>
+      </div>
+
+      <div class="parties">
+        <div class="party">
+          <h3>Bill to party</h3>
+          <label class="small">Select Customer</label>
+          <select id="billSelect" onchange="onBillChange()"></select>
+          <div style="margin-top:8px">
+            <label class="small">Name</label><input id="billName" />
+            <label class="small">Address</label>
+            <textarea id="billAddress"></textarea>
+            <label class="small">GSTIN</label><input id="billGst" />
+          </div>
+        </div>
+
+        <div class="party">
+          <h3>Ship to party</h3>
+          <label class="small">Select Customer</label>
+          <select id="shipSelect" onchange="onShipChange()"></select>
+          <div style="margin-top:8px">
+            <label class="small">Name</label><input id="shipName" />
+            <label class="small">Address</label>
+            <textarea id="shipAddress"></textarea>
+            <label class="small">P.O. NO.</label><input id="poNo" />
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px">
+        <table class="small-info">
+          <tr>
+            <td>GSTIN Left: <span id="gstLeft">27BZBPS2662BIZI</span></td>
+            <td>GSTIN Right: <span id="gstRight">27BZBPS2662BIZI</span></td>
+            <td>State: <span id="stateLeft">Maharashtra</span></td>
+            <td>Place of Supply: <input id="placeSupply" value="Pune" /></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- ITEMS -->
+      <div class="items-wrap">
+        <table class="items" id="itemsTable">
+          <thead>
+            <tr>
+              <th>S.NO</th>
+              <th>Product Description</th>
+              <th>Part No.</th>
+              <th>HSN Code</th>
+              <th>Nos</th>
+              <th>QTY</th>
+              <th>Rate (₹)</th>
+              <th>Amount (₹)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="actions">
+        <div class="left-actions">
+          <button class="btn" onclick="addRow()">+ Add Row</button>
+          <button class="btn gray" onclick="saveInvoice()">Save Invoice</button>
+          <button class="btn" onclick="downloadPDF()">Download PDF</button>
+          <button class="btn" onclick="resetForm()">Reset</button>
+        </div>
+        <div class="note small">All invoices stored in MySQL database (XAMPP).</div>
+      </div>
+
+      <div class="summary-row">
+        <div class="summary">
+          <div class="sum-line"><div>Total Amount Before Tax</div><div id="totalBefore">₹ 0.00</div></div>
+          <div class="sum-line"><div>Add : CGST 9%</div><div id="cgst">₹ 0.00</div></div>
+          <div class="sum-line"><div>Add : SGST 9%</div><div id="sgst">₹ 0.00</div></div>
+          <div class="sum-line"><div>Total Tax Amount</div><div id="totalTax">₹ 0.00</div></div>
+          <div class="sum-line last"><div>Total Amount After Tax</div><div id="totalAfter">₹ 0.00</div></div>
+          <div class="words" id="wordsBox">Amount in words: -</div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="left">
+          <strong>GSTIN :</strong> 27BZBPS2662BIZI<br><br>
+          <strong>Bank Details</strong><br>
+          Bank Name : TJSB Bank<br>
+          A/c. No.: 038120100001490<br>
+          IFSC Code : TJSB0000038
+        </div>
+        <div class="right">
+          <div>For <strong style="color:var(--maroon)">SHUBHAM ENTERPRISES</strong></div>
+          <div style="height:48px;margin-top:12px;border:1px dashed #ccc;margin-bottom:6px"></div>
+          <div>Proprietor</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- HISTORY -->
+    <div class="card">
+      <h3 style="margin-top:0">Invoice History</h3>
+      <div style="margin-bottom:8px">
+        <button class="smallbtn" onclick="loadInvoicesFromDB()">Refresh</button>
+      </div>
+      <div id="invoiceList"></div>
+    </div>
+
+  </div>
+
+  <!-- Existing script -->
+  <script src="script.js"></script>
+
+  <!-- ✅ PHP MySQL Integration Script -->
+  <script>
+    // Save Invoice to Database
+    function saveInvoice() {
+      const invoice = {
+        invoiceNo: document.getElementById("invoiceNoField").value || "INV-" + Date.now(),
+        invoiceDate: document.getElementById("invoiceDate").value,
+        billTo: document.getElementById("billName").value,
+        shipTo: document.getElementById("shipName").value,
+        total: document.getElementById("totalAfter").innerText
+      };
+
+      if (!invoice.invoiceDate || !invoice.billTo || !invoice.shipTo) {
+        alert("⚠️ Please fill all mandatory fields before saving.");
+        return;
+      }
+
+      fetch("save_invoice.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body:
+          "invoiceNo=" + encodeURIComponent(invoice.invoiceNo) +
+          "&invoiceDate=" + encodeURIComponent(invoice.invoiceDate) +
+          "&billTo=" + encodeURIComponent(invoice.billTo) +
+          "&shipTo=" + encodeURIComponent(invoice.shipTo) +
+          "&total=" + encodeURIComponent(invoice.total)
+      })
+      .then(res => res.text())
+      .then(data => {
+        alert(data);
+        loadInvoicesFromDB();
+      })
+      .catch(err => alert("❌ Error: " + err));
+    }
+
+    // Load invoices from database
+    function loadInvoicesFromDB() {
+      fetch("load_invoices.php")
+        .then(res => res.json())
+        .then(invoices => {
+          const listDiv = document.getElementById("invoiceList");
+          listDiv.innerHTML = "";
+
+          if (invoices.length === 0) {
+            listDiv.innerHTML = "<p>No invoices found in database.</p>";
+            return;
+          }
+
+          invoices.forEach(inv => {
+            const div = document.createElement("div");
+            div.style.border = "1px solid #ccc";
+            div.style.margin = "4px";
+            div.style.padding = "6px";
+            div.innerHTML = `<strong>${inv.invoice_no}</strong> | ${inv.invoice_date} | ${inv.bill_to} | ${inv.total_amount}`;
+            listDiv.appendChild(div);
+          });
+        })
+        .catch(() => {
+          document.getElementById("invoiceList").innerHTML = "<p>Error loading data.</p>";
+        });
+    }
+
+    // Auto-load invoices
+    window.onload = loadInvoicesFromDB;
+  </script>
+
+</body>
+</html>
